@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PYTHON = "3.14.7"
 CONSUMER_CHECK = """
 import importlib, importlib.metadata as m, json, pathlib, sys, urllib.parse
-name, version, artifact = sys.argv[1:]
+name, version, artifact, expected_entries = sys.argv[1:]
 assert m.version(name) == version
 distribution = m.distribution(name)
 direct = json.loads(distribution.read_text('direct_url.json') or '{}')
@@ -27,9 +27,12 @@ assert not direct.get('dir_info', {}).get('editable', False)
 module = importlib.import_module(name.replace('-', '_'))
 location = pathlib.Path(module.__file__).resolve()
 assert location.is_relative_to(pathlib.Path(sys.prefix).resolve())
+entries = {}
 for entry in distribution.entry_points:
-    if entry.group == "toolframe.plugins":
-        entry.load()
+    entries.setdefault(entry.group, {})[entry.name] = entry.value
+assert entries == json.loads(expected_entries), entries
+for entry in distribution.entry_points:
+    entry.load()
 print(json.dumps({'name': name, 'version': version, 'module': str(location),
                   'entry_points': len(distribution.entry_points)}))
 """
@@ -55,6 +58,9 @@ def main():
     args = parser.parse_args()
     document = tomllib.loads((ROOT / "pyproject.toml").read_text())
     project = document["project"]
+    entries = dict(project.get("entry-points", {}))
+    if "scripts" in project:
+        entries["console_scripts"] = project["scripts"]
     if args.release_ref and args.release_ref != f"refs/tags/v{project['version']}":
         parser.error(f"Release requires refs/tags/v{project['version']}")
     links = [
@@ -103,6 +109,7 @@ def main():
                 project["name"],
                 project["version"],
                 artifact,
+                json.dumps(entries),
                 cwd=work,
             )
             return python

@@ -5,6 +5,7 @@ import importlib
 import os
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -31,6 +32,11 @@ if not args.skip_lint:
         cwd=root,
         check=True,
     )
+report = root / "build/postgres/pytest.xml"
 subprocess.run(
-    [sys.executable, "-m", "pytest", "--tb=short", "-q"], cwd=root, check=True
+    [sys.executable, "-I", "-m", "pytest", "--tb=short", "-q", f"--junitxml={report}"],
+    cwd=root,
+    check=True,
 )
+if ET.parse(report).find(".//testcase/skipped") is not None:
+    raise SystemExit("PostgreSQL integration requires every test to run")

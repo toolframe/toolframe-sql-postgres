@@ -20,9 +20,12 @@ and installs each distribution into a separate fresh consumer environment.
 Optional database/service integrations require their documented fixtures.
 
 CI builds and tests the distributions on Ubuntu. The macOS job installs the
-same validated wheel and checks its version, imports, and plugin entry points. It
-also tests the native SQL parser. A separate Linux job runs storage and consumer
-integration tests against a real PostgreSQL server.
+same validated wheel and checks its version, imports, plugin entry point and
+`toolframe-postgres` console entry point. It also tests the native SQL parser.
+A separate Linux job runs storage and consumer
+integration tests with that wheel against PostgreSQL 16. The job runs the
+transaction, isolation, backup and restore tests and exercises Auth, MCP Auth,
+OIDC Auth and Entry Register. A skipped integration test fails the job.
 
 Publish any newly required SDK version before the plugin. Compatible Core or SDK
 updates alone do not require a plugin release. The coordinated order and native CLI channels are documented in
