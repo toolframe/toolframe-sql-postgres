@@ -2,6 +2,11 @@ name: PostgreSQL integration
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      skip-lint:
+        description: The calling workflow covers Ruff
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -83,11 +88,4 @@ jobs:
         working-directory: toolframe-sql-postgres
         run: |
           uv sync --locked --group dev --group compatibility
-          uv run --no-sync python scripts/check.py
-          uv build --no-sources
-      - name: Retain distributions
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        with:
-          name: postgres-distributions
-          path: toolframe-sql-postgres/dist/*
-          if-no-files-found: error
+          uv run --no-sync python scripts/check.py ${{ inputs.skip-lint && '--skip-lint' || '' }}
