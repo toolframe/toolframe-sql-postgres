@@ -51,6 +51,25 @@ jobs:
         with:
           name: python-dist-ubuntu-24.04
           path: dist/
+      - name: Download the release checksums from package validation
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: pypi-selection
+          path: build/pypi
+      - name: Verify the exact wheel and source distribution
+        working-directory: dist
+        shell: bash
+        run: |
+          shopt -s nullglob dotglob
+          files=(*)
+          wheels=(*.whl)
+          sdists=(*.tar.gz)
+          test "${#files[@]}" = 2
+          test "${#wheels[@]}" = 1
+          test "${#sdists[@]}" = 1
+          manifest=../build/pypi/SHA256SUMS
+          diff -u <(printf '%s\n' "${files[@]}" | LC_ALL=C sort) <(cut -c67- "$manifest" | LC_ALL=C sort)
+          sha256sum --check --strict "$manifest"
       - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
         with:
           packages-dir: dist/

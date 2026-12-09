@@ -18,7 +18,8 @@ holds a manifest of selected PyPI package versions and wheel SHA-256 hashes.
 Ubuntu resolves compatible stable releases and verifies the candidate wheel
 and sdist in fresh consumer environments. macOS and the latest SDK check
 consume the same candidate and verified PyPI wheels. The minimum SDK check
-uses the declared lower bound. Each distribution retains its own SHA-256.
+uses the declared lower bound. Before upload, the publish job checks the wheel and sdist against the
+producer’s `SHA256SUMS` and rejects extra files.
 
 CI builds and tests the distributions on Ubuntu. The macOS job installs the
 same validated wheel and checks its version, imports, plugin entry point and

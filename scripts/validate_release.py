@@ -254,6 +254,12 @@ def main():
 
         check_consumer("wheel-consumer", wheel)
         check_consumer("sdist-consumer", sdist)
+        hashes = {
+            p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (wheel, sdist)
+        }
+        (selections / "SHA256SUMS").write_text(
+            "".join(f"{digest}  {filename}\n" for filename, digest in hashes.items())
+        )
         shutil.copytree(selections, saved, dirs_exist_ok=True)
         output.mkdir(parents=True, exist_ok=True)
         for artifact in (wheel, sdist):
@@ -264,10 +270,7 @@ def main():
                     "package": project["name"],
                     "version": project["version"],
                     "passed": True,
-                    "sha256": {
-                        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                        for p in (wheel, sdist)
-                    },
+                    "sha256": hashes,
                 },
                 indent=2,
             )
