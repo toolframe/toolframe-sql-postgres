@@ -605,69 +605,44 @@ wheels = [
 
 [[package]]
 name = "toolframe-auth"
-version = "0.3.1"
-source = { editable = "../toolframe-auth" }
+version = "0.3.2"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "toolframe-sdk" },
 ]
-
-[package.metadata]
-requires-dist = [{ name = "toolframe-sdk", editable = "../toolframe-sdk" }]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8,<10" },
-    { name = "pytest-asyncio", specifier = ">=1,<2" },
-    { name = "ruff", specifier = ">=0.12,<1" },
-    { name = "toolframe-sql-sqlite", editable = "../toolframe-sql-sqlite" },
+sdist = { url = "https://files.pythonhosted.org/packages/ca/c0/091e15171e2abe6e41ef32ff89763770c6d52a5b29748dd3f7375f2272d7/toolframe_auth-0.3.2.tar.gz", hash = "sha256:f37e01b33ca652a7e15810fd0983665316ef412831322448dd83c74ff52581f9", size = 43140, upload-time = "2026-10-26T02:55:33.736Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8d/b2/145432c69afb47572cc69ae97e527cdf3b18999d88657019244104d74cd6/toolframe_auth-0.3.2-py3-none-any.whl", hash = "sha256:f526da6f52247cf26561125cf7ecffc1922a1a6b1b5661ad2350e87bc4655ef1", size = 18576, upload-time = "2026-10-26T02:55:32.637Z" },
 ]
 
 [[package]]
 name = "toolframe-demo-entry-register"
-version = "0.4.1"
-source = { editable = "../toolframe-demo-entry-register" }
+version = "0.4.2"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "toolframe-sdk" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "streamlit", marker = "extra == 'ui'", specifier = "==1.61.0" },
-    { name = "toolframe-sdk", editable = "../toolframe-sdk" },
-]
-provides-extras = ["ui"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8,<10" },
-    { name = "pytest-asyncio", specifier = ">=1,<2" },
-    { name = "ruff", specifier = ">=0.12,<1" },
-    { name = "toolframe-sql-sqlite", editable = "../toolframe-sql-sqlite" },
+sdist = { url = "https://files.pythonhosted.org/packages/f8/38/4ddb7f167e85333b0041c3cb1a2f5e9825e49d9b1bd4f3f06254c0880073/toolframe_demo_entry_register-0.4.2.tar.gz", hash = "sha256:62058d550da581529e0e735bb764cfdf0b84a45d3ffd59c53eea018c2b4111ca", size = 78030, upload-time = "2026-10-25T18:55:58.115Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e0/1a/29d2577714d57830e079d641ad67f4ea75cc64600af732d82c78b77b6a35/toolframe_demo_entry_register-0.4.2-py3-none-any.whl", hash = "sha256:89ea074493a922c9619dfcf630bee284f877c2faf9cc380ce1b8ac1ef8ad8b24", size = 13202, upload-time = "2026-10-25T18:55:56.907Z" },
 ]
 
 [[package]]
 name = "toolframe-mcp-auth"
-version = "0.3.1"
-source = { editable = "../toolframe-mcp-auth" }
+version = "0.3.2"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "toolframe-sdk" },
 ]
-
-[package.metadata]
-requires-dist = [{ name = "toolframe-sdk", editable = "../toolframe-sdk" }]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8,<10" },
-    { name = "pytest-asyncio", specifier = ">=1,<2" },
-    { name = "ruff", specifier = ">=0.12,<1" },
-    { name = "toolframe-sql-sqlite", editable = "../toolframe-sql-sqlite" },
+sdist = { url = "https://files.pythonhosted.org/packages/a5/19/4f82db77bc7cda7a43575278aaf6bd403369efb3e47734d193f6fdd7cecc/toolframe_mcp_auth-0.3.2.tar.gz", hash = "sha256:5288bdc265ae03f3549d2b1817175ceb943efee270dac581f3f7b80f317ef86c", size = 34780, upload-time = "2026-10-26T02:55:53.305Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fc/a9/da0067d5ab228ae350efa72187d5ba8968c5c75149a3c59d291c5c985567/toolframe_mcp_auth-0.3.2-py3-none-any.whl", hash = "sha256:42dd3c2a206b3772902b01304a30c25fb023fd27e95a4dcf4cee872f2c81c28d", size = 11148, upload-time = "2026-10-26T02:55:52.088Z" },
 ]
 
 [[package]]
 name = "toolframe-oidc-auth"
-version = "0.3.1"
-source = { editable = "../toolframe-oidc-auth" }
+version = "0.3.3"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "authlib" },
     { name = "cryptography" },
@@ -675,52 +650,22 @@ dependencies = [
     { name = "starlette" },
     { name = "toolframe-sdk" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "authlib", specifier = "==1.8.0" },
-    { name = "cryptography", specifier = "==50.0.2" },
-    { name = "httpx2", specifier = ">=2.8,<3" },
-    { name = "starlette", specifier = ">=1,<2" },
-    { name = "toolframe-sdk", editable = "../toolframe-sdk" },
+sdist = { url = "https://files.pythonhosted.org/packages/1b/8d/db109c4f64f7caec840276cc1f8e1d491359968f88e55e8efeaf601869f1/toolframe_oidc_auth-0.3.3.tar.gz", hash = "sha256:20b53748bcc156ea3359db1bea7dacc3c8033b38869d2b07846799fd96e8a1c9", size = 202822, upload-time = "2026-12-09T04:08:39.094Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b3/cb/34d0fa2836c103468fac89a3a800df51f8c1e51ffbbd6b35eee503b8e316/toolframe_oidc_auth-0.3.3-py3-none-any.whl", hash = "sha256:ef2fa16f923bcdecb188cbbfac0d93d0383ad01258e4b3aac690533c7796e0d0", size = 24054, upload-time = "2026-12-09T04:08:37.82Z" },
 ]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8,<10" },
-    { name = "pytest-asyncio", specifier = ">=1,<2" },
-    { name = "ruff", specifier = ">=0.12,<1" },
-    { name = "toolframe-auth", editable = "../toolframe-auth" },
-    { name = "toolframe-sql-sqlite", editable = "../toolframe-sql-sqlite" },
-]
-integration = [{ name = "fastmcp", specifier = ">=4,<5" }]
 
 [[package]]
 name = "toolframe-sdk"
-version = "0.4.1"
-source = { editable = "../toolframe-sdk" }
+version = "0.4.2"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
     { name = "pydantic" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "jsonschema", specifier = ">=4.23,<5" },
-    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'tracing'", specifier = ">=1.44,<2" },
-    { name = "opentelemetry-sdk", marker = "extra == 'tracing'", specifier = ">=1.44,<2" },
-    { name = "pydantic", specifier = ">=2.12.5,<3" },
-]
-provides-extras = ["tracing"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "opentelemetry-exporter-otlp-proto-http", specifier = ">=1.44,<2" },
-    { name = "opentelemetry-sdk", specifier = ">=1.44,<2" },
-    { name = "pytest", specifier = ">=8,<10" },
-    { name = "pytest-asyncio", specifier = ">=1,<2" },
-    { name = "ruff", specifier = ">=0.12,<1" },
-    { name = "tomlkit", specifier = ">=0.13,<1" },
+sdist = { url = "https://files.pythonhosted.org/packages/38/9b/2a604327ac70b3de10a43cc0d97a83ddab8004a6562bcf1fb1f3087698fa/toolframe_sdk-0.4.2.tar.gz", hash = "sha256:94371467635f124b5ff706805654203f8a87fb668525e01dd4481cd9ddd6cf00", size = 185888, upload-time = "2026-12-09T04:18:47.668Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/18/81/d3b2be89cb1bd363945aac02f9150eb9c446bd824e4f214933c17573c019/toolframe_sdk-0.4.2-py3-none-any.whl", hash = "sha256:b2519c4970746194c76cedc82d882d1c37dc33b653c5382c36d621bb36f1bce1", size = 42413, upload-time = "2026-12-09T04:18:46.352Z" },
 ]
 
 [[package]]
@@ -750,15 +695,15 @@ dev = [
 requires-dist = [
     { name = "pglast", specifier = "==8.4" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3,<4" },
-    { name = "toolframe-sdk", editable = "../toolframe-sdk" },
+    { name = "toolframe-sdk", specifier = ">=0.4.0,<1" },
 ]
 
 [package.metadata.requires-dev]
 compatibility = [
-    { name = "toolframe-auth", editable = "../toolframe-auth" },
-    { name = "toolframe-demo-entry-register", editable = "../toolframe-demo-entry-register" },
-    { name = "toolframe-mcp-auth", editable = "../toolframe-mcp-auth" },
-    { name = "toolframe-oidc-auth", editable = "../toolframe-oidc-auth" },
+    { name = "toolframe-auth", specifier = ">=0.3.1,<1" },
+    { name = "toolframe-demo-entry-register", specifier = ">=0.4.1,<1" },
+    { name = "toolframe-mcp-auth", specifier = ">=0.3.1,<1" },
+    { name = "toolframe-oidc-auth", specifier = ">=0.3.3,<1" },
 ]
 dev = [
     { name = "pytest", specifier = ">=8,<10" },

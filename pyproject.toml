@@ -27,14 +27,10 @@ toolframe-postgres = "toolframe_sql_postgres.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "ruff>=0.12,<1"]
-compatibility = ["toolframe-auth==0.3.1", "toolframe-mcp-auth==0.3.1", "toolframe-oidc-auth==0.3.1", "toolframe-demo-entry-register==0.4.1"]
-
-[tool.uv.sources]
-toolframe-sdk = { path = "../toolframe-sdk", editable = true }
-toolframe-auth = { path = "../toolframe-auth", editable = true }
-toolframe-mcp-auth = { path = "../toolframe-mcp-auth", editable = true }
-toolframe-oidc-auth = { path = "../toolframe-oidc-auth", editable = true }
-toolframe-demo-entry-register = { path = "../toolframe-demo-entry-register", editable = true }
+compatibility = [
+    "toolframe-auth>=0.3.1,<1", "toolframe-mcp-auth>=0.3.1,<1",
+    "toolframe-oidc-auth>=0.3.3,<1", "toolframe-demo-entry-register>=0.4.1,<1",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,10 +1,9 @@
 # Development and verification
 
-Use matching sibling checkouts of SDK 0.4, Auth/MCP Auth/OIDC Auth 0.3 and Entry
-Register 0.4. The committed lockfile's development sources are relative to this
-layout; when using independent Git worktrees, materialize a separate test workspace
-or build matching wheels and install them with `uv pip install --no-sources`.
-Do not accidentally resolve dependencies from another task's checkout.
+The development lockfile records published PyPI packages. CI resolves the
+compatible first-party consumers for each candidate and installs their
+verified wheels alongside the provider. To reproduce the development lock
+with a disposable PostgreSQL server, run:
 
 ```sh
 uv sync --locked --group dev --group compatibility
@@ -42,9 +41,7 @@ or CI artifacts, not as permanent claims about later revisions.
 
 This release does not verify multi-Core deployments, production PostgreSQL HA,
 SQLite imports, arbitrary third-party SQL, cross-store transactions, untrusted
-plugin isolation, or external managed-service backup automation. Remote CI pins
-refer to coordinated repository commits; publish those commits before running
-cross-repository CI. Local implementation does not push them automatically.
+plugin isolation, or external managed-service backup automation.
 
 Core's optional `validate --runtime` scratch mode is deliberately unavailable for
 this provider: changing only the local application home would reuse the inherited

@@ -27,9 +27,16 @@ jobs:
           enable-cache: false
       - name: Test and install wheel and source distribution
         run: >-
-          python scripts/validate_release.py --output dist/validated
+          python scripts/validate_release.py --output dist/validated --selection-dir build/pypi
           ${{ (github.event_name == 'pull_request' ||
             (github.event_name == 'push' && github.ref == 'refs/heads/main')) && '--skip-lint' || '' }}
+      - name: Share the selected PyPI wheels and hashes
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pypi-selection
+          path: build/pypi
+          if-no-files-found: error
+          retention-days: 14
       - name: Retain only validated distributions
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -54,12 +61,17 @@ jobs:
         with:
           version: '0.12.8'
           enable-cache: false
+      - name: Download the dependency selections
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: pypi-selection
+          path: build/pypi
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: python-dist-ubuntu-24.04
           path: dist/validated
       - name: Verify the Ubuntu-built wheel
-        run: python scripts/validate_release.py --check-wheel dist/validated
+        run: python scripts/validate_release.py --check-wheel dist/validated --selection-dir build/pypi
 
   postgres:
     needs: validate
@@ -67,10 +79,11 @@ jobs:
     with:
       skip-lint: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
       wheel-artifact: python-dist-ubuntu-24.04
-    secrets: inherit
+      selection-artifact: pypi-selection
 
   compatibility:
     needs: validate
     uses: ./.github/workflows/compatibility.yml
     with:
       wheel-artifact: python-dist-ubuntu-24.04
+      selection-artifact: pypi-selection

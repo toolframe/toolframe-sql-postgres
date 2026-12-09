@@ -22,7 +22,7 @@ Install the host and provider CLI from PyPI:
 ```sh
 uv venv --python 3.14.7 .venv
 uv pip install --python .venv/bin/python \
-  'toolframe-core>=0.8,<1' toolframe-sql-postgres==0.2.2
+  'toolframe-core>=0.8,<1' toolframe-sql-postgres
 .venv/bin/toolframe-core --home ./app init
 ```
 
@@ -43,7 +43,7 @@ Add the provider to `app/toolframe.toml`:
 
 ```toml
 [plugins.sql-postgres]
-source = "pypi:toolframe-sql-postgres==0.2.2"
+source = "pypi:toolframe-sql-postgres"
 enabled = true
 
 [bindings]
