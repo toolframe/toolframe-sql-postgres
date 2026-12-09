@@ -24,7 +24,7 @@ CI builds and tests the distributions on Ubuntu. The macOS job installs the
 same validated wheel and checks its version, imports, plugin entry point and
 `toolframe-postgres` console entry point. It also tests the native SQL parser.
 A separate Linux job runs storage and consumer
-integration tests with that wheel against PostgreSQL 16. The job runs the
+integration tests with that wheel and the same selected SDK against PostgreSQL 16. The job runs the
 transaction, isolation, backup and restore tests and exercises Auth, MCP Auth,
 OIDC Auth and Entry Register. A skipped integration test fails the job.
 

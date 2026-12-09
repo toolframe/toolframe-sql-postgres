@@ -1,6 +1,7 @@
 """Select and consume the published Toolframe dependencies of a candidate wheel."""
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -12,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HELPER = ROOT / "scripts/pypi_selection.py"
 
 
-def resolve(directory, wheel, mode):
+def resolve(directory, wheel, mode, *, selected=None):
     config = tomllib.loads((ROOT / "pyproject.toml").read_text())
     groups = config.get("dependency-groups", {})
     settings = config.get("tool", {}).get("toolframe-compatibility", {})
@@ -27,6 +28,8 @@ def resolve(directory, wheel, mode):
     else:
         requirements = [r for r in requirements if not r.startswith("toolframe-core")]
         requirements.extend(settings.get("test-dependencies", ()))
+    if selected is not None:
+        args.extend(("--requirements", selected / "constraints.txt"))
     if mode == "minimum":
         (sdk,) = [
             r
@@ -38,6 +41,14 @@ def resolve(directory, wheel, mode):
     for requirement in requirements:
         args.extend(("--requirement", requirement))
     subprocess.run(args, check=True)
+    if selected is not None:
+        shared = json.loads((selected / "selection.json").read_text())["packages"]
+        resolved = json.loads((directory / "selection.json").read_text())["packages"]
+        for name, release in shared.items():
+            if resolved.get(name) != release:
+                raise ValueError(
+                    f"The PostgreSQL selection changed the verified wheels for {name}"
+                )
 
 
 def constraints(directory, wheel, destination, *, application=False):
