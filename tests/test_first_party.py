@@ -301,7 +301,6 @@ async def test_oauth_pkce_rotation_replay_and_restart(application):
     result = await http(oidc, "/oauth/token", request, method="POST")
     assert result["status"] == 200
     token = json.loads(result["body"])
-    assert (await http(oidc, "/oauth/token", request, method="POST"))["status"] == 400
     restarted = OidcAuth(oidc.context)
     with actor("oidc-auth"):
         await restarted.activate()
@@ -319,9 +318,9 @@ async def test_oauth_pkce_rotation_replay_and_restart(application):
     }
     second = await http(restarted, "/oauth/token", refresh, method="POST")
     assert second["status"] == 200
-    assert (await http(restarted, "/oauth/token", refresh, method="POST"))[
-        "status"
-    ] == 400
+    replay = await http(restarted, "/oauth/token", request, method="POST")
+    assert replay["status"] == 400
+    assert json.loads(replay["body"])["error"] == "invalid_grant"
     with actor("oidc-auth"), pytest.raises(PluginError):
         await restarted.invoke(
             "toolframe.oauth.tokens",
@@ -331,3 +330,6 @@ async def test_oauth_pkce_rotation_replay_and_restart(application):
                 "resource": authorize["resource"],
             },
         )
+    assert (await http(restarted, "/oauth/token", refresh, method="POST"))[
+        "status"
+    ] == 400

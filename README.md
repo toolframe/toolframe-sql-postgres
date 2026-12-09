@@ -20,7 +20,7 @@ major version. Install the operator tools in a virtual environment:
 
 ```sh
 uv venv --python 3.14
-uv pip install --python .venv/bin/python   'toolframe-core>=0.8,<1' toolframe-sql-postgres==0.2.2
+uv pip install --python .venv/bin/python 'toolframe-core>=0.8,<1' toolframe-sql-postgres
 .venv/bin/toolframe-core --home ./app init
 ```
 
