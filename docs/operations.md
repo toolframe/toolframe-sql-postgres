@@ -17,11 +17,9 @@ provider process. It accepts integers from 1 to 128 and defaults to 16.
 connection_limit = 24
 ```
 
-To override the TOML value at deployment, set
-`TOOLFRAME_PLUGIN__SQL_POSTGRES__CONNECTION_LIMIT`. This requires a Core build
-that resolves public plugin environment settings and a PostgreSQL provider
-build that marks `connection_limit` with `x-toolframe-env`. Compatible earlier
-Core builds can still read the TOML field.
+With Toolframe Core 0.9.0 or later and this provider at 0.3.0 or later, set
+`TOOLFRAME_PLUGIN__SQL_POSTGRES__CONNECTION_LIMIT` to override the TOML value.
+On an earlier compatible Core version, set the limit in TOML.
 
 When upgrading, replace `TOOLFRAME_POSTGRES_CONNECTION_LIMIT` in the process
 environment and in any private JSON file passed to `toolframe-postgres run
