@@ -71,3 +71,5 @@ Each store owner must be provisioned before Core starts its plugin.
 The `run` helper exports the private document as environment variables and replaces
 itself with Core. It removes setup/test administrator variables. Containers can
 inject the same runtime values directly; the provider does not read that file.
+To tune concurrency or migrate an existing deployment override, see
+[Store connection limit](operations.md#store-connection-limit).
