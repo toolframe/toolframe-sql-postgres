@@ -7,12 +7,38 @@ cluster administrator able to create databases, roles and grants.
 
 ## Runtime environment
 
+### Store connection limit
+
+`connection_limit` sets the maximum number of active store connections per
+provider process. It accepts integers from 1 to 128 and defaults to 16.
+
+```toml
+[plugins.sql-postgres.config]
+connection_limit = 24
+```
+
+With Toolframe Core 0.9.0 or later and this provider at 0.3.0 or later, set
+`TOOLFRAME_PLUGIN__SQL_POSTGRES__CONNECTION_LIMIT` to override the TOML value.
+On an earlier compatible Core version, set the limit in TOML.
+
+When upgrading, replace `TOOLFRAME_POSTGRES_CONNECTION_LIMIT` in the process
+environment and in any private JSON file passed to `toolframe-postgres run
+--env-file`. The launcher and provider reject the old name even when the new
+one is set. In a runtime file, use a JSON string such as
+`"TOOLFRAME_PLUGIN__SQL_POSTGRES__CONNECTION_LIMIT": "24"`. Running `setup`
+again with that file preserves the override.
+
+### Operator settings
+
+The operator supplies database credentials and chooses the PostgreSQL client
+executables. The setup command reads its administrator DSN from
+`TOOLFRAME_POSTGRES_SETUP_DSN`.
+
 | Variable | Purpose |
 | --- | --- |
 | `TOOLFRAME_POSTGRES_APPLICATION_ID` | Must equal Core's application ID. |
 | `TOOLFRAME_POSTGRES_DSN` | Application manager DSN; used for identity checks and full database dumps. |
 | `TOOLFRAME_POSTGRES_STORES` | JSON map from plugin ID to its generated `user` and `password`. |
-| `TOOLFRAME_POSTGRES_CONNECTION_LIMIT` | Maximum active store connections, default 16, range 1–128. |
 | `TOOLFRAME_POSTGRES_PG_DUMP` | `pg_dump` executable, default found on `PATH`. |
 | `TOOLFRAME_POSTGRES_PG_RESTORE` | `pg_restore` executable for the restore CLI. |
 

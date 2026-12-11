@@ -135,6 +135,11 @@ async def test_mutation_replay_and_root_cleanup(storage):
             sql="INSERT INTO entries(label) VALUES ('lost')",
             transaction=tx,
         )
+    with (
+        caller(admin=True, application="other-application"),
+        pytest.raises(PluginError, match="different application"),
+    ):
+        await storage.invoke(ADMIN_SERVICE, "cleanup_root", {"root_id": "root-1"})
     with caller(admin=True):
         await storage.invoke(ADMIN_SERVICE, "cleanup_root", {"root_id": "root-1"})
     with caller(root="new"):

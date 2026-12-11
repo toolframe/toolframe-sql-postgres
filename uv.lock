@@ -670,7 +670,7 @@ wheels = [
 
 [[package]]
 name = "toolframe-sql-postgres"
-version = "0.2.2"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "pglast" },
