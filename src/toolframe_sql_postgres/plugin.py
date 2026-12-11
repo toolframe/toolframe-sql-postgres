@@ -60,7 +60,7 @@ class PostgresProvider(Plugin):
         self.connections = set()
 
     async def activate(self):
-        self.settings = Settings.from_env()
+        settings = Settings.from_env()
         if not self.context.state_directory:
             raise PluginError(
                 "storage_directory_missing",
@@ -72,14 +72,14 @@ class PostgresProvider(Plugin):
         self.capacity = asyncio.Semaphore(limit)
         try:
             async with await psycopg.AsyncConnection.connect(
-                self.settings.dsn, row_factory=dict_row, connect_timeout=5
+                settings.dsn, row_factory=dict_row, connect_timeout=5
             ) as connection:
                 identity = await (
                     await connection.execute(
                         "SELECT application_id FROM _toolframe_platform.identity"
                     )
                 ).fetchall()
-                if identity != [{"application_id": self.settings.application_id}]:
+                if identity != [{"application_id": settings.application_id}]:
                     raise PluginError(
                         "store_identity_mismatch",
                         "Database belongs to a different application",
@@ -89,6 +89,7 @@ class PostgresProvider(Plugin):
                 "postgres_unavailable",
                 "Cannot access the provisioned application database",
             ) from None
+        self.settings = settings
         self.sweeper = asyncio.create_task(self._expire())
 
     async def _expire(self):
@@ -271,6 +272,9 @@ class PostgresProvider(Plugin):
         if method == "cleanup_root":
             if not self.context.call_info.get("management"):
                 raise PluginError("forbidden", "Root cleanup is host-only")
+            if self.settings is None:
+                # Core closes the activation root even if no store could be opened.
+                return {}
             if (
                 self.context.call_info.get("application_id")
                 != self.settings.application_id

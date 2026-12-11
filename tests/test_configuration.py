@@ -4,12 +4,12 @@ import sys
 import time
 
 import pytest
+from conftest import caller
 from jsonschema import Draft202012Validator
 from toolframe_sdk import PluginError, RuntimeContext
 
 from toolframe_sql_postgres.cli import main, read_environment, save_environment
-from toolframe_sql_postgres.config import Settings
-from toolframe_sql_postgres.plugin import PostgresProvider, plugin
+from toolframe_sql_postgres.plugin import ADMIN_SERVICE, PostgresProvider, plugin
 
 LIMIT_ENV = "TOOLFRAME_PLUGIN__SQL_POSTGRES__CONNECTION_LIMIT"
 OLD_LIMIT_ENV = "TOOLFRAME_POSTGRES_CONNECTION_LIMIT"
@@ -56,13 +56,39 @@ async def test_provider_limits_connections_using_effective_config(
         await provider.dispose()
 
 
-def test_provider_rejects_legacy_key_before_reading_credentials(monkeypatch):
+async def test_failed_activation_cleanup_preserves_legacy_key_error(monkeypatch):
     monkeypatch.setenv(OLD_LIMIT_ENV, "")
     monkeypatch.setenv(LIMIT_ENV, "32")
     monkeypatch.delenv("TOOLFRAME_POSTGRES_DSN", raising=False)
+    provider = PostgresProvider(
+        RuntimeContext(None, plugin_id="sql-postgres", generation="one")
+    )
+    cleanup = {"root_id": "activation"}
     with pytest.raises(PluginError) as error:
-        Settings.from_env()
+        try:
+            await provider.activate()
+        finally:
+            with caller(admin=True):
+                await provider.invoke(ADMIN_SERVICE, "cleanup_root", cleanup)
+    assert error.value.code == "postgres_config_invalid"
     assert str(error.value) == f"Replace {OLD_LIMIT_ENV} with {LIMIT_ENV}"
+    with caller(), pytest.raises(PluginError, match="host-only"):
+        await provider.invoke(ADMIN_SERVICE, "cleanup_root", cleanup)
+
+
+async def test_cleanup_after_settings_load_and_before_database_activation(database):
+    provider = PostgresProvider(
+        RuntimeContext(None, plugin_id="sql-postgres", generation="one")
+    )
+    with pytest.raises(PluginError) as error:
+        try:
+            await provider.activate()
+        finally:
+            with caller(admin=True, application="other-application"):
+                await provider.invoke(
+                    ADMIN_SERVICE, "cleanup_root", {"root_id": "activation"}
+                )
+    assert error.value.code == "storage_directory_missing"
 
 
 def run_with_file(path, *child_args):
