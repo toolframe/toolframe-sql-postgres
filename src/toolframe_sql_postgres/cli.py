@@ -16,7 +16,7 @@ from psycopg.conninfo import make_conninfo
 from toolframe_sdk import PluginError
 
 from .backup import require_matching_client, run_tool, verify_backup
-from .config import names
+from .config import CONNECTION_LIMIT_ENV, names, reject_legacy_connection_limit
 from .provision import provision
 
 
@@ -29,10 +29,15 @@ def read_environment(path):
             "Environment file must be a private regular file (0600)",
         )
     values = json.loads(path.read_text())
-    if not isinstance(values, dict) or any(
+    if not isinstance(values, dict):
+        raise PluginError(
+            "credentials_invalid", "PostgreSQL environment document must be an object"
+        )
+    reject_legacy_connection_limit(values)
+    if any(
         not isinstance(k, str)
         or not isinstance(v, str)
-        or not k.startswith("TOOLFRAME_POSTGRES_")
+        or not (k.startswith("TOOLFRAME_POSTGRES_") or k == CONNECTION_LIMIT_ENV)
         for k, v in values.items()
     ):
         raise PluginError(
@@ -157,6 +162,7 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         if args.command == "run":
+            reject_legacy_connection_limit(os.environ)
             values = read_environment(args.env_file)
             command = args.argv[1:] if args.argv[:1] == ["--"] else args.argv
             if not command:
@@ -180,6 +186,8 @@ def main(argv=None):
             values = provision(
                 admin, args.database, args.application_id, args.owner, previous=previous
             )
+            if previous and CONNECTION_LIMIT_ENV in previous:
+                values[CONNECTION_LIMIT_ENV] = previous[CONNECTION_LIMIT_ENV]
         else:
             if args.output.exists():
                 raise PluginError(

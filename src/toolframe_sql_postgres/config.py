@@ -11,6 +11,16 @@ from dataclasses import dataclass
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from toolframe_sdk import PluginError
 
+CONNECTION_LIMIT_ENV = "TOOLFRAME_PLUGIN__SQL_POSTGRES__CONNECTION_LIMIT"
+
+
+def reject_legacy_connection_limit(environment):
+    old_name = "TOOLFRAME_POSTGRES_CONNECTION_LIMIT"
+    if old_name in environment:
+        raise PluginError(
+            "postgres_config_invalid", f"Replace {old_name} with {CONNECTION_LIMIT_ENV}"
+        )
+
 
 def names(
     application_id: str, owner: str | None = None, *, database: str
@@ -36,10 +46,10 @@ class Settings:
     stores: dict[str, dict[str, str]]
     pg_dump: str
     pg_restore: str
-    connection_limit: int
 
     @classmethod
     def from_env(cls):
+        reject_legacy_connection_limit(os.environ)
         try:
             application = os.environ["TOOLFRAME_POSTGRES_APPLICATION_ID"]
             dsn = os.environ["TOOLFRAME_POSTGRES_DSN"]
@@ -72,16 +82,12 @@ class Settings:
                     or not credentials["password"]
                 ):
                     raise ValueError
-            limit = int(os.environ.get("TOOLFRAME_POSTGRES_CONNECTION_LIMIT", "16"))
-            if not 1 <= limit <= 128:
-                raise ValueError
             return cls(
                 application,
                 dsn,
                 stores,
                 os.environ.get("TOOLFRAME_POSTGRES_PG_DUMP", "pg_dump"),
                 os.environ.get("TOOLFRAME_POSTGRES_PG_RESTORE", "pg_restore"),
-                limit,
             )
         except Exception:  # noqa: BLE001 - malformed secrets must never appear in diagnostics
             raise PluginError(
