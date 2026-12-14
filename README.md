@@ -13,6 +13,8 @@
 Store Toolframe plugin data in PostgreSQL, with a separate schema for each owner.
 Use one database per application environment and provision access before enabling plugins.
 
+[Toolframe Docs](https://toolframe.github.io/toolframe-docs/) · [Set up PostgreSQL storage](https://toolframe.github.io/toolframe-docs/plugins/sql-postgres/)
+
 ## Quick start
 
 Use Python 3.14+, PostgreSQL 16+ and `pg_dump` / `pg_restore` matching the server's
